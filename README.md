@@ -39,7 +39,38 @@
 ### Step 12: 
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+void callByValue(int a, int b)
+{
+    int temp = a;
+    a = b;
+    b = temp;
+
+    printf("Call by Value: a=%d b=%d\n", a, b);
+}
+
+void callByReference(int *a, int *b)
+{
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main()
+{
+    int x = 10, y = 20;
+
+    callByValue(x, y);
+    printf("After Call by Value: x=%d y=%d\n", x, y);
+
+    callByReference(&x, &y);
+    printf("After Call by Reference: x=%d y=%d\n", x, y);
+
+    return 0;
+}
+# Output:<img width="3489" height="1836" alt="WhatsApp Image 2026-12-17 at 1 33 54 PM" src="https://github.com/user-attachments/assets/961d90f3-3e63-4f57-bb47-ddcde508e0e6" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +108,34 @@
 ### Step 10:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+int fib(int n)
+{
+    if(n == 0)
+        return 0;
+    if(n == 1)
+        return 1;
+
+    return fib(n-1) + fib(n-2);
+}
+
+int main()
+{
+    int n, i;
+
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci Series:\n");
+
+    for(i = 0; i < n; i++)
+        printf("%d ", fib(i));
+
+    return 0;
+}
+# Output:<img width="3251" height="1836" alt="WhatsApp Image 2026-12-17 at 1 37 23 PM" src="https://github.com/user-attachments/assets/b79eada9-eb5a-4f95-af00-0f6705648a1a" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +177,37 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+void printNumbers(int start, int end)
+{
+    if(start > end)
+        return;
+
+    printf("%d ", start);
+    printNumbers(start + 2, end);
+}
+
+int main()
+{
+    int start, end;
+
+    printf("Enter starting value: ");
+    scanf("%d", &start);
+
+    printf("Enter ending value: ");
+    scanf("%d", &end);
+
+    if(start % 2 != 0)
+        start++;
+
+    printf("Even numbers: ");
+    printNumbers(start, end);
+
+    return 0;
+}
+# Output:<img width="3722" height="1836" alt="WhatsApp Image 2026-12-17 at 1 39 43 PM" src="https://github.com/user-attachments/assets/05ae9838-898e-4fa1-bbcf-fe8b5fd58eac" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +249,40 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int *a, n, i, sum = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    a = (int*)calloc(n, sizeof(int));
+
+    if(a == NULL)
+    {
+        printf("Memory not allocated");
+        return 0;
+    }
+
+    printf("Enter elements:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+        sum = sum + a[i];
+    }
+
+    printf("Sum = %d", sum);
+
+    free(a);
+
+    return 0;
+}
+# Output:<img width="3475" height="1836" alt="WhatsApp Image 2026-12-17 at 1 42 19 PM" src="https://github.com/user-attachments/assets/76ea9d13-07bf-4dbe-8f86-83e91d283498" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +318,39 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
-# Output:
+#include <stdio.h>
+
+void display(int a[], int n)
+{
+    int i;
+
+    printf("Array elements are:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%d ", a[i]);
+    }
+}
+
+int main()
+{
+    int a[100], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter array elements:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    display(a, n);
+
+    return 0;
+}
+# Output:<img width="3493" height="1836" alt="WhatsApp Image 2026-12-17 at 1 44 58 PM" src="https://github.com/user-attachments/assets/6162e4c2-c61c-4fc5-a76e-327a5ebcd31c" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
